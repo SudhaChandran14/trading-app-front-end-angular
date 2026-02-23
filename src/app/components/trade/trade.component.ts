@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { NgFor, CurrencyPipe, DecimalPipe } from '@angular/common';
+import { NgFor, NgIf, CurrencyPipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Stock } from '../../models/stock.model';
 import { UserStock } from '../../models/user-stock.model';
@@ -9,7 +9,7 @@ import { UserStockService } from '../../services/user-stock.service';
 @Component({
   selector: 'app-trade',
   standalone: true,
-  imports: [NgFor, FormsModule, CurrencyPipe, DecimalPipe],
+   imports: [NgFor, NgIf, FormsModule, CurrencyPipe, DecimalPipe], // Added NgIf
   templateUrl: './trade.component.html',
   styleUrls: ['./trade.component.css']
 })
