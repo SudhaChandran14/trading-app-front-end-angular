@@ -1,0 +1,88 @@
+/* ── PAGE WRAPPER ── */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;  /* Makes sure content doesn't disappear */
+}
+
+/* ── PAGE TITLE ── */
+.page-title h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 8px;
+}
+
+.page-title p {
+  font-size: 13px;
+  color: #4a6080;
+  margin-bottom: 20px;
+}
+
+/* ── TOOLBAR ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #1e2d50;
+  font-size: 14px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.count-label {
+  font-size: 12px;
+  color: #4a6080;
+  white-space: nowrap;
+}
+
+/* ── TABLE ── */
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #1e2d50;
+}
+
+.stock-table th {
+  background: #0a0e1a;
+  color: #ffffff;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  text-align: left;
+  border-bottom: 1px solid #1e2d50;
+}
+
+.stock-table td {
+  padding: 13px 18px;
+  font-size: 14px;
+  color: #000000;
+  border-bottom: 1px solid #dddddd;
+  background: #ffffff;
+}
+
+.stock-table tbody tr:hover td {
+  background: #f0f8ff;
+}
+
+/* ── TICKER CELL ── */
+.ticker-cell {
+  color: #0077cc;
+  font-weight: 700;
+}
+
+/* ── EMPTY MESSAGE ── */
+.empty-msg {
+  text-align: center;
+  padding: 30px;
+  color: #4a6080;
+  font-size: 14px;
+}

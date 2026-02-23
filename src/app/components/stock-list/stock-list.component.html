@@ -1,0 +1,27 @@
+<div class="page-wrapper">
+
+  <h2>📊 Market Stocks</h2>
+  <p>Total: {{ filteredStocks.length }}</p>
+
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>STOCK ID</th>
+        <th>STOCK NAME</th>
+        <th>STOCK TICKER</th>
+        <th>STOCK PRICE</th>
+        <th>AVAILABLE QTY</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let stock of filteredStocks">
+        <td>{{ stock.stockId }}</td>
+        <td>{{ stock.stockName }}</td>
+        <td>{{ stock.stockTicker }}</td>
+        <td>{{ stock.stockPrice }}</td>
+        <td>{{ stock.availableQty }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

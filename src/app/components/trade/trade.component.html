@@ -1,0 +1,94 @@
+<div class="page-wrapper">
+
+  <div class="page-title">
+    <h2>💼 Trade Stocks</h2>
+  </div>
+
+  <!-- ═══ PART 1 — USER STOCKS ═══ -->
+  <div class="section-title">📋 Part 1 — My Portfolio</div>
+
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>STOCK ID</th>
+        <th>STOCK NAME</th>
+        <th>TICKER</th>
+        <th>QTY OWNED</th>
+        <th>PRICE</th>
+        <th>SELL QTY</th>
+        <th>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let userStock of userStocks">
+        <td>#{{ userStock.stockId }}</td>
+        <td>{{ userStock.stockName }}</td>
+        <td class="ticker-cell">{{ userStock.stockTicker }}</td>
+        <td>{{ userStock.qty }}</td>
+        <td>{{ userStock.price | currency }}</td>
+        <td>
+          <!-- Qty input for selling -->
+          <input
+            type="number"
+            class="qty-input"
+            [(ngModel)]="sellQtyMap[userStock.id!]"
+            placeholder="0"
+            min="1"
+            [max]="userStock.qty"
+          />
+        </td>
+        <td>
+          <button class="btn-sell" (click)="sellStock(userStock)">SELL</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Show when user owns no stocks -->
+  <p *ngIf="userStocks.length === 0" class="empty-msg">
+    You don't own any stocks yet!
+  </p>
+
+  <hr class="divider"/>
+
+  <!-- ═══ PART 2 — MARKET STOCKS ═══ -->
+  <div class="section-title">🛒 Part 2 — Market Stocks</div>
+
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>STOCK ID</th>
+        <th>STOCK NAME</th>
+        <th>TICKER</th>
+        <th>AVAILABLE QTY</th>
+        <th>PRICE</th>
+        <th>BUY QTY</th>
+        <th>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let stock of marketStocks">
+        <td>#{{ stock.stockId }}</td>
+        <td>{{ stock.stockName }}</td>
+        <td class="ticker-cell">{{ stock.stockTicker }}</td>
+        <td>{{ stock.availableQty }}</td>
+        <td>{{ stock.stockPrice | currency }}</td>
+        <td>
+          <!-- Qty input for buying -->
+          <input
+            type="number"
+            class="qty-input"
+            [(ngModel)]="buyQtyMap[stock.stockId]"
+            placeholder="0"
+            min="1"
+            [max]="stock.availableQty"
+          />
+        </td>
+        <td>
+          <button class="btn-buy" (click)="buyStock(stock)">BUY</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

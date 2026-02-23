@@ -1,0 +1,46 @@
+<div class="page-wrapper">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h2>📋 Transaction History</h2>
+    <p>All your buy and sell transactions</p>
+  </div>
+
+  <!-- Transaction Table -->
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>DATE</th>
+        <th>STOCK NAME</th>
+        <th>TICKER</th>
+        <th>TYPE</th>
+        <th>QTY</th>
+        <th>PRICE</th>
+        <th>TOTAL VALUE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of transactions">
+        <td>#{{ tx.id }}</td>
+        <td>{{ tx.transactionDate | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ tx.stockName }}</td>
+        <td class="ticker-cell">{{ tx.stockTicker }}</td>
+        <td>
+  <span [class]="tx.transactionType === 'BUY' ? 'badge-buy' : 'badge-sell'">
+    {{ tx.transactionType === 'BUY' ? 'BOUGHT' : 'SOLD' }}
+  </span>
+</td>
+        <td>{{ tx.qty }}</td>
+        <td>{{ tx.price | currency }}</td>
+        <td>{{ tx.totalValue | currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Show when no transactions found -->
+  <p *ngIf="transactions.length === 0" class="empty-msg">
+    No transactions found!
+  </p>
+
+</div>
