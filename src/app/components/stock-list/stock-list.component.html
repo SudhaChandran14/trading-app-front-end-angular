@@ -1,7 +1,21 @@
 <div class="page-wrapper">
 
-  <h2>📊 Market Stocks</h2>
-  <p>Total: {{ filteredStocks.length }}</p>
+  <div class="page-title">
+    <h2>📊 Market Stocks</h2>
+    <p>All stocks available in the market</p>
+  </div>
+
+  <div class="toolbar">
+    <input
+      [(ngModel)]="searchKeyword"
+      (input)="onSearch()"
+      placeholder="🔍 Search by stock name or ticker..."
+      class="search-input"
+    />
+    <span class="count-label">
+      Showing {{ filteredStocks.length }} of {{ stocks.length }} stocks
+    </span>
+  </div>
 
   <table class="stock-table">
     <thead>
@@ -15,13 +29,15 @@
     </thead>
     <tbody>
       <tr *ngFor="let stock of filteredStocks">
-        <td>{{ stock.stockId }}</td>
-        <td>{{ stock.stockName }}</td>
-        <td>{{ stock.stockTicker }}</td>
-        <td>{{ stock.stockPrice }}</td>
-        <td>{{ stock.availableQty }}</td>
+        <td>#{{ stock.stock_id }}</td>
+        <td>{{ stock.stock_name }}</td>
+        <td class="ticker-cell">{{ stock.stock_ticker }}</td>
+        <td>{{ stock.stock_price | currency }}</td>
+        <td>{{ stock.available_qty }} shares</td>
       </tr>
     </tbody>
   </table>
+
+  <p *ngIf="filteredStocks.length === 0" class="empty-msg">No stocks found</p>
 
 </div>

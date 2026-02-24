@@ -21,13 +21,12 @@
     </thead>
     <tbody>
       <tr *ngFor="let userStock of userStocks">
-        <td>#{{ userStock.stockId }}</td>
-        <td>{{ userStock.stockName }}</td>
-        <td class="ticker-cell">{{ userStock.stockTicker }}</td>
+        <td>#{{ userStock.stock_id }}</td>
+        <td>{{ userStock.stock_name }}</td>
+        <td class="ticker-cell">{{ userStock.stock_ticker }}</td>
         <td>{{ userStock.qty }}</td>
         <td>{{ userStock.price | currency }}</td>
         <td>
-          <!-- Qty input for selling -->
           <input
             type="number"
             class="qty-input"
@@ -44,7 +43,6 @@
     </tbody>
   </table>
 
-  <!-- Show when user owns no stocks -->
   <p *ngIf="userStocks.length === 0" class="empty-msg">
     You don't own any stocks yet!
   </p>
@@ -68,20 +66,19 @@
     </thead>
     <tbody>
       <tr *ngFor="let stock of marketStocks">
-        <td>#{{ stock.stockId }}</td>
-        <td>{{ stock.stockName }}</td>
-        <td class="ticker-cell">{{ stock.stockTicker }}</td>
-        <td>{{ stock.availableQty }}</td>
-        <td>{{ stock.stockPrice | currency }}</td>
+        <td>#{{ stock.stock_id }}</td>
+        <td>{{ stock.stock_name }}</td>
+        <td class="ticker-cell">{{ stock.stock_ticker }}</td>
+        <td>{{ stock.available_qty }}</td>
+        <td>{{ stock.stock_price | currency }}</td>
         <td>
-          <!-- Qty input for buying -->
           <input
             type="number"
             class="qty-input"
-            [(ngModel)]="buyQtyMap[stock.stockId]"
+            [(ngModel)]="buyQtyMap[stock.stock_id]"
             placeholder="0"
             min="1"
-            [max]="stock.availableQty"
+            [max]="stock.available_qty"
           />
         </td>
         <td>
